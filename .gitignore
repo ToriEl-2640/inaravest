@@ -41,3 +41,21 @@ Cargo.lock
 
 # OS
 Thumbs.db
+
+# Environment files (keep only the *.example templates)
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+
+# Secrets and keys (Solana keypairs, certificates, keystores)
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+id.json
+*-keypair.json
+.anchor/
+test-ledger/
