@@ -27,7 +27,22 @@ InaraVest redirects money that is **already being spent on gifts** into **produc
 
 ---
 
-## MVP Features (Phase 1)
+## Current status
+
+Early-stage scaffold. The repository currently contains:
+
+- A partial React client in `client/src` (`App.jsx`, `Navbar`, `AuthContext`, `useAuth`, `supabaseClient`, `LoginPage`, `CreateRegistryPage`). Create-registry inserts into Supabase and login uses Supabase email auth.
+- Setup guides for the rest of the client and backend: [CODESPACES_QUICKSTART.md](./CODESPACES_QUICKSTART.md) (creates the missing files such as `index.html`, `main.jsx`, `HomePage`, `ExplorePage`, `Footer`, Tailwind config), [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) (tables, RLS, auth), [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) and `docs/`.
+- `contracts/` with only `Anchor.toml` and `Cargo.toml`. No Solana program source exists yet.
+- `docker-compose.yml` for a local Postgres and Redis (development credentials only).
+
+Not yet implemented: Solana Pay and wallet connection, Paystack/Flutterwave payments, `server/` (Edge Functions), tests. The project structure and roadmap below describe the plan, not what is committed.
+
+To get a runnable client, follow CODESPACES_QUICKSTART.md first, then SUPABASE_SETUP.md.
+
+---
+
+## MVP Features (Phase 1, planned)
 
 ### Authentication
 - Email signup/login
@@ -215,13 +230,13 @@ npm run dev
 
 # In another terminal, Solana program setup
 cd contracts
-archor build
-archor test
+anchor build
+anchor test
 ```
 
 ### Environment Variables
 
-Create `.env` in project root:
+Copy `.env.example` to `client/.env` (Vite reads it from the client directory). Only public, `VITE_`-prefixed values belong there; they are bundled into the browser build. Keep payment secret keys out of the client and out of git.
 
 ```env
 # Supabase
@@ -232,9 +247,8 @@ VITE_SUPABASE_ANON_KEY=your_supabase_key
 VITE_SOLANA_NETWORK=devnet
 VITE_SOLANA_RPC_URL=https://api.devnet.solana.com
 
-# Payments
-VITE_PAYSTACK_PUBLIC_KEY=your_paystack_key
-FLUTTERWAVE_SECRET=your_flutterwave_key
+# Payments (public keys only)
+VITE_PAYSTACK_PUBLIC_KEY=your_paystack_public_key
 ```
 
 ---
@@ -254,9 +268,9 @@ npm install @solana/pay
 ### Solana Program (Anchor)
 
 ```bash
-archor init contracts
+anchor init contracts
 cd contracts
-archor add idl
+anchor add idl
 ```
 
 ---
@@ -346,7 +360,7 @@ We welcome contributions! Please:
 
 ## License
 
-MIT License - see LICENSE file for details
+MIT (stated by the project owner; a LICENSE file has not been added yet).
 
 ---
 

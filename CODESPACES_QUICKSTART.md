@@ -466,7 +466,8 @@ export default function CreateRegistryPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // TODO: Connect to Supabase
+    // Demo only: nothing is saved yet. To save registries to Supabase,
+    // follow Step 14 of SUPABASE_SETUP.md, which replaces this handler.
     console.log('Form data:', formData);
     alert('Registry created! (Demo mode)');
   };
@@ -738,5 +739,5 @@ You now have a working InaraVest MVP in Codespaces with:
 - Mock data
 - Ready for backend integration
 
-Next: Connect Supabase for real data persistence!
+Next: Connect Supabase for real data persistence by following [SUPABASE_SETUP.md](./SUPABASE_SETUP.md).
 

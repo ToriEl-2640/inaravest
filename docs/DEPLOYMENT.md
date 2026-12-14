@@ -54,10 +54,10 @@ supabase functions deploy
 cd contracts
 
 # Build
-archor build
+anchor build
 
 # Deploy to Devnet
-archor deploy --provider.cluster devnet
+anchor deploy --provider.cluster devnet
 
 # Update Anchor.toml with program ID
 ```
@@ -68,7 +68,7 @@ archor deploy --provider.cluster devnet
 2. **Test**: Full testing on testnet
 3. **Deploy**:
    ```bash
-   archor deploy --provider.cluster mainnet-beta
+   anchor deploy --provider.cluster mainnet-beta
    ```
 
 ## Environment Configuration
