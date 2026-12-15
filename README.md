@@ -31,14 +31,14 @@ InaraVest redirects money that is **already being spent on gifts** into **produc
 
 Early-stage scaffold. The repository currently contains:
 
-- A partial React client in `client/src` (`App.jsx`, `Navbar`, `AuthContext`, `useAuth`, `supabaseClient`, `LoginPage`, `CreateRegistryPage`). Create-registry inserts into Supabase and login uses Supabase email auth.
-- Setup guides for the rest of the client and backend: [CODESPACES_QUICKSTART.md](./CODESPACES_QUICKSTART.md) (creates the missing files such as `index.html`, `main.jsx`, `HomePage`, `ExplorePage`, `Footer`, Tailwind config), [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) (tables, RLS, auth), [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) and `docs/`.
+- A buildable React + Vite + Tailwind v4 client in `client/` with Home, Explore (sample data), Create Registry and Login pages. Create-registry inserts into Supabase and login uses Supabase email auth. Without `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` the site still loads, but login and saving are disabled.
+- Setup guides: [CODESPACES_QUICKSTART.md](./CODESPACES_QUICKSTART.md), [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) (tables, RLS, auth), [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) (set the Vercel root directory to `client`) and `docs/`.
 - `contracts/` with only `Anchor.toml` and `Cargo.toml`. No Solana program source exists yet.
 - `docker-compose.yml` for a local Postgres and Redis (development credentials only).
 
 Not yet implemented: Solana Pay and wallet connection, Paystack/Flutterwave payments, `server/` (Edge Functions), tests. The project structure and roadmap below describe the plan, not what is committed.
 
-To get a runnable client, follow CODESPACES_QUICKSTART.md first, then SUPABASE_SETUP.md.
+To run the client: `cd client && npm install && npm run dev`. Copy `client/.env.example` to `client/.env` and follow SUPABASE_SETUP.md to enable accounts.
 
 ---
 
@@ -278,15 +278,15 @@ anchor add idl
 ## Development Roadmap
 
 ### Week 1: Foundation
-- [ ] Project setup & routing
-- [ ] Tailwind configuration
-- [ ] Homepage UI
+- [x] Project setup & routing
+- [x] Tailwind configuration
+- [x] Homepage UI
 - [ ] Component library
 
 ### Week 2: Authentication & Registry
-- [ ] Email auth (Supabase)
-- [ ] Registry creation form
-- [ ] Supabase integration
+- [x] Email auth (Supabase)
+- [x] Registry creation form
+- [x] Supabase integration
 - [ ] File upload (cover images)
 
 ### Week 3: Public & Contributions
